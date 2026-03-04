@@ -1,0 +1,19 @@
+{
+  "frontend/src/App.tsx": "Main application component that sets up TanStack Router with all page routes and wraps the app in ThemeProvider for dark mode support.",
+  "frontend/src/components/Layout.tsx": "Layout wrapper that stacks GlobalBackground (bottom), AnimatedBackground (middle), and content (top) with proper z-index layering and a transparent content wrapper to ensure the warm reddish-brown tint remains visible behind all content across all routes and throughout scrolling.",
+  "frontend/src/components/Header.tsx": "Fixed navigation header with logo, responsive menu, smooth scrolling, and active route highlighting with gradient effects, now using centralized asset mapping for the logo.",
+  "frontend/src/components/Footer.tsx": "Footer component with company info, navigation links, social media icons, and caffeine.ai attribution, now using centralized asset mapping for the logo.",
+  "frontend/src/components/AnimatedBackground.tsx": "Canvas-based animated particle background with transparent background (instead of inline gradient) and z-index adjusted to layer properly above GlobalBackground while remaining behind content.",
+  "frontend/src/components/ScrollReveal.tsx": "Reusable component that triggers various scroll-based animations (fade, slide, zoom, rotate) using Intersection Observer.",
+  "frontend/src/pages/HomePage.tsx": "Home page with hero section, services cards, and stats—unchanged functionally but now benefits from the global warm background tint applied via the layout.",
+  "frontend/src/pages/ServicesPage.tsx": "Services page with tabbed interface showing detailed service descriptions—unchanged functionally but now benefits from the global warm background tint applied via the layout.",
+  "frontend/src/pages/InsightsPage.tsx": "Insights page displaying article cards with categories and metadata—unchanged functionally but now benefits from the global warm background tint applied via the layout.",
+  "frontend/src/pages/TeamPage.tsx": "Team page showcasing leadership profiles with photos and contact information—unchanged functionally but now benefits from the global warm background tint applied via the layout.",
+  "frontend/src/pages/ContactPage.tsx": "Contact page with form validation and company information—unchanged functionally but now benefits from the global warm background tint applied via the layout.",
+  "frontend/src/hooks/useQueries.ts": "Empty file as no backend queries are needed for this static frontend-only application.",
+  "frontend/src/index.css": "Global styles with dark theme OKLCH color system, premium glassmorphism card utilities, and scroll reveal animations; body background is now transparent to allow the GlobalBackground component's reddish-brown tint to show through consistently across all pages.",
+  "frontend/tailwind.config.js": "Tailwind configuration extended with additional border radius values (xl, 2xl) and custom glow box shadows to support the premium glassmorphism design system.",
+  "frontend/index.html": "HTML entry point with updated page title displaying \"FayaStreams Tech Company Website\".",
+  "frontend/src/lib/generatedAssets.ts": "Centralized mapping for all generated static asset paths providing a single source of truth for logos, service icons, service detail images, hero backgrounds, and team photos.",
+  "frontend/src/components/GlobalBackground.tsx": "Fixed full-viewport background component that applies a strong, highly visible reddish-brown warm tint throughout the entire website using multiple layered gradients with enhanced opacity, mix-blend modes, and texture overlays for a rich, consistent warm brown appearance on every page."
+}

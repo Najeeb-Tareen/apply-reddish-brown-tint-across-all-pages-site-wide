@@ -1,0 +1,28 @@
+{
+  "kind": "spec_vs_diff_report",
+  "version": "1.0",
+  "generatedAt": "2026-02-06T06:26:37.143Z",
+  "summary": "Diff implements a stronger global reddish-brown background via a fixed, full-viewport GlobalBackground layered under content in Layout, and makes the body background transparent to avoid blocking the tint. However, based on the provided diff summary, it’s not verifiable that no individual page/section introduces opaque backgrounds that would override the global tint throughout all routes.",
+  "missing_requirements": [
+    {
+      "id": "REQ-1",
+      "requirement": "Ensure the site-wide reddish-brown tint background is visible consistently on every page/route (Home, Services, Insights, Team, Contact) across the entire scrollable area, without being overridden by page-level section backgrounds or non-transparent wrappers.",
+      "reason": "The diff shows the global background layers and body transparency, but does not show changes to the page components (Home/Services/Insights/Team/Contact) to remove/avoid any potentially opaque page-level wrappers (e.g., solid backgrounds) that could still obscure the global tint. Since those page files are not shown as modified in the diff summary, this aspect of the requirement cannot be confirmed as implemented.",
+      "evidence": [
+        "frontend/src/components/Layout.tsx",
+        "frontend/src/components/GlobalBackground.tsx",
+        "frontend/src/index.css",
+        "frontend-file-summaries.txt (pages listed as “unchanged functionally”)"
+      ]
+    }
+  ],
+  "hallucinated_features": [],
+  "confidence": 0.62,
+  "changed_files": [
+    "frontend-file-summaries.txt",
+    "frontend/src/components/GlobalBackground.tsx",
+    "frontend/src/components/Layout.tsx",
+    "frontend/src/index.css",
+    "project_state.json"
+  ]
+}

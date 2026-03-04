@@ -1,0 +1,37 @@
+{
+  "kind": "build_request",
+  "title": "Apply reddish-brown tint across all pages site-wide",
+  "priority": "normal",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "text": "Ensure the site-wide reddish-brown tint background is visible consistently on every page/route (Home, Services, Insights, Team, Contact) across the entire scrollable area, without being overridden by page-level section backgrounds or non-transparent wrappers.",
+      "target": "frontend",
+      "source": {
+        "messageIds": [
+          "msg-5"
+        ],
+        "quotes": [
+          "the reddish brown tent should be on each page in whole web"
+        ]
+      },
+      "acceptanceCriteria": [
+        "When navigating to /, /services, /insights, /team, and /contact, the same warm reddish-brown tinted background is clearly visible behind the content.",
+        "The tint remains visible while scrolling (i.e., it is not limited to the first viewport height).",
+        "No page introduces an opaque background layer (e.g., solid bg-background blocks) that removes the global tint effect."
+      ]
+    }
+  ],
+  "constraints": [
+    "Do not modify any files under frontend/src/components/ui (Shadcn UI components are read-only).",
+    "Do not modify immutable hook/bootstrap files: frontend/src/hooks/useInternetIdentity.ts, frontend/src/hooks/useInternetIdentity.tsx, frontend/src/hooks/useActor.ts, frontend/src/main.tsx."
+  ],
+  "nonGoals": [
+    "No backend changes.",
+    "No new pages, routing changes, or content rewrites beyond what is needed to make the tint consistent."
+  ],
+  "imageRequirements": {
+    "required": [],
+    "edits": []
+  }
+}

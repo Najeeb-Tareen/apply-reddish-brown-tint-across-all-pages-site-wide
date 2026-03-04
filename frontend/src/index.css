@@ -1,0 +1,204 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+    :root {
+        --radius: 1rem;
+        --background: 0.098 0.024 264.376;
+        --foreground: 0.985 0.012 264.376;
+        --card: 0.145 0.024 264.376;
+        --card-foreground: 0.985 0.012 264.376;
+        --popover: 0.145 0.024 264.376;
+        --popover-foreground: 0.985 0.012 264.376;
+        --primary: 0.696 0.17 264.376;
+        --primary-foreground: 0.985 0.012 264.376;
+        --secondary: 0.269 0.024 264.376;
+        --secondary-foreground: 0.985 0.012 264.376;
+        --muted: 0.269 0.024 264.376;
+        --muted-foreground: 0.708 0.024 264.376;
+        --accent: 0.627 0.265 303.9;
+        --accent-foreground: 0.985 0.012 264.376;
+        --destructive: 0.577 0.245 27.325;
+        --destructive-foreground: 0.985 0.012 264.376;
+        --border: 1 0 0 / 10%;
+        --input: 1 0 0 / 15%;
+        --ring: 0.696 0.17 264.376;
+        --chart-1: 0.488 0.243 264.376;
+        --chart-2: 0.696 0.17 162.48;
+        --chart-3: 0.769 0.188 70.08;
+        --chart-4: 0.627 0.265 303.9;
+        --chart-5: 0.645 0.246 16.439;
+        --glow-primary: 0.696 0.17 264.376;
+        --glow-accent: 0.627 0.265 303.9;
+    }
+
+    .dark {
+        --background: 0.098 0.024 264.376;
+        --foreground: 0.985 0.012 264.376;
+        --card: 0.145 0.024 264.376;
+        --card-foreground: 0.985 0.012 264.376;
+        --popover: 0.205 0.024 264.376;
+        --popover-foreground: 0.985 0.012 264.376;
+        --primary: 0.696 0.17 264.376;
+        --primary-foreground: 0.985 0.012 264.376;
+        --secondary: 0.269 0.024 264.376;
+        --secondary-foreground: 0.985 0.012 264.376;
+        --muted: 0.269 0.024 264.376;
+        --muted-foreground: 0.708 0.024 264.376;
+        --accent: 0.627 0.265 303.9;
+        --accent-foreground: 0.985 0.012 264.376;
+        --destructive: 0.704 0.191 22.216;
+        --destructive-foreground: 0.985 0.012 264.376;
+        --border: 1 0 0 / 10%;
+        --input: 1 0 0 / 15%;
+        --ring: 0.696 0.17 264.376;
+        --chart-1: 0.488 0.243 264.376;
+        --chart-2: 0.696 0.17 162.48;
+        --chart-3: 0.769 0.188 70.08;
+        --chart-4: 0.627 0.265 303.9;
+        --chart-5: 0.645 0.246 16.439;
+        --glow-primary: 0.696 0.17 264.376;
+        --glow-accent: 0.627 0.265 303.9;
+    }
+
+    * {
+        @apply border-border;
+    }
+    body {
+        @apply text-foreground;
+        background: transparent;
+    }
+}
+
+@layer components {
+    /* Premium Glassmorphism Card Styles */
+    .glass-card {
+        @apply relative overflow-hidden rounded-2xl;
+        background: oklch(var(--card) / 0.5);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border: 1px solid oklch(var(--primary) / 0.2);
+        box-shadow: 
+            0 8px 32px 0 oklch(0 0 0 / 0.37),
+            inset 0 1px 1px 0 oklch(1 0 0 / 0.05),
+            0 0 0 1px oklch(var(--glow-primary) / 0.1);
+        transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    .glass-card::before {
+        content: '';
+        position: absolute;
+        inset: 0;
+        border-radius: inherit;
+        padding: 1px;
+        background: linear-gradient(
+            135deg,
+            oklch(var(--glow-primary) / 0.4),
+            oklch(var(--glow-accent) / 0.4),
+            oklch(var(--glow-primary) / 0.4)
+        );
+        -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+        -webkit-mask-composite: xor;
+        mask-composite: exclude;
+        opacity: 0.6;
+        transition: opacity 0.5s ease;
+    }
+
+    .glass-card:hover {
+        border-color: oklch(var(--primary) / 0.4);
+        box-shadow: 
+            0 12px 48px 0 oklch(0 0 0 / 0.5),
+            inset 0 1px 1px 0 oklch(1 0 0 / 0.1),
+            0 0 0 1px oklch(var(--glow-primary) / 0.2),
+            0 0 40px oklch(var(--glow-primary) / 0.15),
+            0 0 80px oklch(var(--glow-accent) / 0.1);
+        transform: translateY(-4px);
+    }
+
+    .glass-card:hover::before {
+        opacity: 1;
+    }
+
+    /* Variant for cards with less hover effect */
+    .glass-card-subtle {
+        @apply glass-card;
+    }
+
+    .glass-card-subtle:hover {
+        transform: translateY(-2px);
+    }
+
+    /* Premium glow effect for interactive elements */
+    .glow-border {
+        position: relative;
+        border: 1px solid oklch(var(--primary) / 0.3);
+        box-shadow: 
+            0 0 20px oklch(var(--glow-primary) / 0.1),
+            inset 0 0 20px oklch(var(--glow-primary) / 0.05);
+    }
+
+    .glow-border:hover {
+        border-color: oklch(var(--primary) / 0.5);
+        box-shadow: 
+            0 0 30px oklch(var(--glow-primary) / 0.2),
+            0 0 60px oklch(var(--glow-accent) / 0.15),
+            inset 0 0 30px oklch(var(--glow-primary) / 0.1);
+    }
+}
+
+@layer utilities {
+    /* Scroll reveal animations */
+    .reveal-fade {
+        transition: opacity 0.8s ease-out;
+    }
+    
+    .reveal-fade.reveal-active {
+        opacity: 1;
+    }
+    
+    .reveal-slide-up {
+        transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+    }
+    
+    .reveal-slide-up.reveal-active {
+        opacity: 1;
+        transform: translateY(0);
+    }
+    
+    .reveal-slide-left {
+        transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+    }
+    
+    .reveal-slide-left.reveal-active {
+        opacity: 1;
+        transform: translateX(0);
+    }
+    
+    .reveal-slide-right {
+        transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+    }
+    
+    .reveal-slide-right.reveal-active {
+        opacity: 1;
+        transform: translateX(0);
+    }
+    
+    .reveal-zoom {
+        transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+    }
+    
+    .reveal-zoom.reveal-active {
+        opacity: 1;
+        transform: scale(1);
+    }
+    
+    .reveal-rotate {
+        transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+    }
+    
+    .reveal-rotate.reveal-active {
+        opacity: 1;
+        transform: rotate(0);
+    }
+}

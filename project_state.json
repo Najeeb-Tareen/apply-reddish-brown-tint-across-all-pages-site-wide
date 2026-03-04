@@ -1,0 +1,29 @@
+{
+  "schemaVersion": "1.0.0",
+  "projectStateVersion": 3,
+  "summary": "New project",
+  "architectural_notes": [],
+  "known_issues": [],
+  "isFixRequest": false,
+  "existing_features": [
+    {
+      "id": "feature-ensure-the-site-wide-reddish-brown-tint-background-is-visible-consistently-on-every-page-route-home-services-insights-team-contact-across-the-entire-scrollable-area-without-being-overridden-by-page-level-section-backgrounds-or-non-transparent-wrappers",
+      "title": "Ensure the site-wide reddish-brown tint background is visible consistently on every page/route (Home, Services, Insights, Team, Contact) across the entire scrollable area, without being overridden by page-level section backgrounds or non-transparent wrappers.",
+      "reqIds": [
+        "REQ-1"
+      ],
+      "version": 1
+    }
+  ],
+  "new_feature_requests": [
+    {
+      "id": "AR-1",
+      "summary": "Apply the reddish-brown tint consistently across every page of the website",
+      "reqIds": [],
+      "status": "pending"
+    }
+  ],
+  "projectName": "Apply reddish-brown tint across all pages site-wide",
+  "clarification_mode": "instant",
+  "clarification_rounds": 0
+}

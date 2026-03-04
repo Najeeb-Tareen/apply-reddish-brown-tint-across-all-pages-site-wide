@@ -1,0 +1,33 @@
+{
+  "kind": "implementation_plan",
+  "version": "1.0",
+  "title": "Site-wide consistent warm reddish-brown tint background",
+  "requirements": [
+    {
+      "id": "REQ-1",
+      "summary": "Make the warm reddish-brown tinted background visible consistently behind all routes and throughout scrolling by ensuring global background layers and theme background colors are not overridden by opaque page wrappers/sections.",
+      "acceptanceCriteria": [
+        "When navigating to /, /services, /insights, /team, and /contact, the same warm reddish-brown tinted background is clearly visible behind the content.",
+        "The tint remains visible while scrolling (i.e., it is not limited to the first viewport height).",
+        "No page introduces an opaque background layer (e.g., solid bg-background blocks) that removes the global tint effect."
+      ],
+      "file_operations": [
+        {
+          "path": "frontend/src/components/GlobalBackground.tsx",
+          "operation": "modify",
+          "description": "Adjust the global background's base gradient and overlays to emphasize a consistent warm reddish-brown tint (reduce cool/blue bias) while keeping it fixed behind all content layers."
+        },
+        {
+          "path": "frontend/src/index.css",
+          "operation": "modify",
+          "description": "Update global theme CSS variables (especially --background and related surface colors) so elements using bg-background / from-background utilities remain warm-tinted rather than appearing as opaque cool/dark blocks that hide the tint."
+        },
+        {
+          "path": "frontend/src/components/Layout.tsx",
+          "operation": "modify",
+          "description": "Ensure the root layout wrapper and main content area do not introduce any opaque backgrounds and preserve the global background visibility across the full scrollable document."
+        }
+      ]
+    }
+  ]
+}
